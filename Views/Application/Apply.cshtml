@@ -1,0 +1,138 @@
+@model BharatShikshaTrustManagementSystem.Models.StudentApplication
+@{
+    ViewBag.Title = "Student Application";
+}
+
+<section class="page-hero compact">
+    <div class="container">
+        <span class="section-kicker">Student Scholarship Form</span>
+        <h1>Apply for Bharat Shiksha Trust Scholarship</h1>
+    </div>
+</section>
+
+<section class="section-pad subtle-pattern">
+    <div class="container">
+        <div class="form-panel">
+            @using (Html.BeginForm("Apply", "Application", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(false, "", new { @class = "alert alert-danger" })
+
+                <div class="form-section-title">Personal Details</div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        @Html.LabelFor(m => m.FullName, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.TextBoxFor(m => m.FullName, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.FullName, "", new { @class = "text-danger small" })
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(m => m.FatherName, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.TextBoxFor(m => m.FatherName, new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(m => m.MotherName, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.TextBoxFor(m => m.MotherName, new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(m => m.Gender, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.DropDownListFor(m => m.Gender, new SelectList(new[] { "Male", "Female", "Other" }), "Select", new { @class = "form-select" })
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(m => m.DateOfBirth, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.TextBoxFor(m => m.DateOfBirth, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(m => m.AadhaarNumber, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.TextBoxFor(m => m.AadhaarNumber, new { @class = "form-control", maxlength = "12" })
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(m => m.Category, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.DropDownListFor(m => m.Category, new SelectList(new[] { "General", "OBC", "SC", "ST" }), "Select", new { @class = "form-select" })
+                    </div>
+                </div>
+
+                <div class="form-section-title">Contact and Address</div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        @Html.LabelFor(m => m.MobileNumber, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.TextBoxFor(m => m.MobileNumber, new { @class = "form-control", maxlength = "10" })
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(m => m.Email, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(m => m.PinCode, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.TextBoxFor(m => m.PinCode, new { @class = "form-control", maxlength = "6" })
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(m => m.State, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.DropDownListFor(m => m.State, (SelectList)ViewBag.States, "Select State", new { @class = "form-select", id = "stateSelect", data_selected = (Model != null ? Model.State : string.Empty) })
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(m => m.District, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.DropDownListFor(m => m.District, new List<SelectListItem>(), "Select District", new { @class = "form-select", id = "districtSelect", data_selected = (Model != null ? Model.District : string.Empty) })
+                    </div>
+                    <div class="col-md-12">
+                        @Html.LabelFor(m => m.Address, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.TextAreaFor(m => m.Address, new { @class = "form-control", rows = "3" })
+                    </div>
+                </div>
+
+                <div class="form-section-title">Academic Details</div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        @Html.LabelFor(m => m.CollegeName, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.TextBoxFor(m => m.CollegeName, new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(m => m.UniversityName, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.TextBoxFor(m => m.UniversityName, new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-4">
+                        @Html.LabelFor(m => m.CourseName, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.TextBoxFor(m => m.CourseName, new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(m => m.YearSemester, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.TextBoxFor(m => m.YearSemester, new { @class = "form-control", placeholder = "2nd Year / Sem 4" })
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(m => m.PercentageCgpa, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.TextBoxFor(m => m.PercentageCgpa, new { @class = "form-control", type = "number", step = "0.01" })
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(m => m.AnnualFamilyIncome, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.TextBoxFor(m => m.AnnualFamilyIncome, new { @class = "form-control", type = "number" })
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(m => m.ScholarshipId, new { @class = "form-label" }) <span class="text-danger">*</span>
+                        @Html.DropDownListFor(m => m.ScholarshipId, (SelectList)ViewBag.Scholarships, "Select Scholarship", new { @class = "form-select" })
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check form-switch">
+                            @Html.CheckBoxFor(m => m.StudyAbroadInterest, new { @class = "form-check-input", role = "switch" })
+                            @Html.LabelFor(m => m.StudyAbroadInterest, new { @class = "form-check-label" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-title">Document Uploads</div>
+                <div class="row g-3">
+                    <div class="col-md-4"><label class="form-label">Aadhaar Card <span class="text-danger">*</span></label><input class="form-control" name="AadhaarFile" type="file" accept=".pdf,.jpg,.jpeg,.png" /></div>
+                    <div class="col-md-4"><label class="form-label">Income Certificate <span class="text-danger">*</span></label><input class="form-control" name="IncomeCertificateFile" type="file" accept=".pdf,.jpg,.jpeg,.png" /></div>
+                    <div class="col-md-4"><label class="form-label">Caste Certificate <span class="text-danger">*</span></label><input class="form-control" name="CasteCertificateFile" type="file" accept=".pdf,.jpg,.jpeg,.png" /></div>
+                    <div class="col-md-4"><label class="form-label">Marksheet <span class="text-danger">*</span></label><input class="form-control" name="MarksheetFile" type="file" accept=".pdf,.jpg,.jpeg,.png" /></div>
+                    <div class="col-md-4"><label class="form-label">Bonafide Certificate <span class="text-danger">*</span></label><input class="form-control" name="BonafideCertificateFile" type="file" accept=".pdf,.jpg,.jpeg,.png" /></div>
+                    <div class="col-md-4"><label class="form-label">Passport for Abroad Studies</label><input class="form-control" name="PassportFile" type="file" accept=".pdf,.jpg,.jpeg,.png" /></div>
+                    <div class="col-md-4"><label class="form-label">Passport Size Photo <span class="text-danger">*</span></label><input class="form-control" name="PhotoFile" type="file" accept=".jpg,.jpeg,.png" /></div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <button class="btn btn-saffron btn-lg" type="submit"><i class="bi bi-send-check"></i> Submit Application</button>
+                    <a class="btn btn-outline-navy btn-lg" href="@Url.Action("Status", "Application")">Track Status</a>
+                </div>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,91 @@
+@model BharatShikshaTrustManagementSystem.Models.ScholarshipFilterViewModel
+@{
+    ViewBag.Title = "Scholarships";
+}
+
+<section class="page-hero compact" style="background-image: linear-gradient(90deg, rgba(0,0,128,.84), rgba(255,153,51,.22)), url('@Url.Content("~/Content/images/scholarship-graduation.png")');">
+    <div class="container">
+        <span class="section-kicker">Dynamic MySQL Scholarship Data</span>
+        <h1>Scholarships for Graduation, Post Graduation and Study Abroad</h1>
+    </div>
+</section>
+
+<section class="section-pad">
+    <div class="container">
+        <div class="filter-panel mb-4">
+            @using (Html.BeginForm("Index", "Scholarship", FormMethod.Get))
+            {
+                <div class="row g-3 align-items-end">
+                    <div class="col-lg-4">
+                        <label class="form-label">Search Scholarship</label>
+                        <input class="form-control" name="search" value="@Model.Search" placeholder="Search by name, type or eligibility" />
+                    </div>
+                    <div class="col-lg-3">
+                        <label class="form-label">Filter by Category</label>
+                        @Html.DropDownList("category", new SelectList(Model.Categories, Model.Category), "All Categories", new { @class = "form-select" })
+                    </div>
+                    <div class="col-lg-3">
+                        <label class="form-label">Filter by State</label>
+                        @Html.DropDownList("state", new SelectList(Model.States, Model.State), "All India", new { @class = "form-select" })
+                    </div>
+                    <div class="col-lg-2 d-grid">
+                        <button class="btn btn-navy" type="submit"><i class="bi bi-search"></i> Search</button>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="row g-4" data-paginate="6">
+            @foreach (var scholarship in Model.Scholarships)
+            {
+                <div class="col-md-6 col-xl-4 paginate-item">
+                    <div class="scholarship-card h-100">
+                        <div class="d-flex justify-content-between gap-3">
+                            <span class="badge text-bg-light">@scholarship.Category</span>
+                            <span class="amount">₹@scholarship.ScholarshipAmount.ToString("N0")</span>
+                        </div>
+                        <h3>@scholarship.ScholarshipName</h3>
+                        <p class="type">@scholarship.ScholarshipType</p>
+                        <p>@scholarship.EligibilityCriteria</p>
+                        <ul>
+                            <li><i class="bi bi-calendar-event"></i> Last Date: @scholarship.LastDate.ToString("dd MMM yyyy")</li>
+                            <li><i class="bi bi-map"></i> @scholarship.StateEligibility</li>
+                            <li><i class="bi bi-file-earmark-text"></i> @scholarship.RequiredDocuments</li>
+                        </ul>
+                        <div class="d-flex flex-wrap gap-2 mt-auto">
+                            <button class="btn btn-outline-navy scholarship-detail-btn" type="button" data-id="@scholarship.ScholarshipId" data-url="@Url.Action("Details", "Scholarship", new { id = scholarship.ScholarshipId })" data-bs-toggle="modal" data-bs-target="#scholarshipModal">
+                                <i class="bi bi-info-circle"></i> Details
+                            </button>
+                            <a class="btn btn-saffron" href="@Url.Action("Apply", "Application", new { scholarshipId = scholarship.ScholarshipId })">
+                                Apply Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        @if (Model.Scholarships.Count == 0)
+        {
+            <div class="empty-state mt-4">
+                <i class="bi bi-database-exclamation"></i>
+                <h3>No scholarships loaded</h3>
+                <p>Start MySQL and import the database script to display live scholarship data.</p>
+            </div>
+        }
+        <div class="pagination-shell mt-4"></div>
+    </div>
+</section>
+
+<div class="modal fade" id="scholarshipModal" tabindex="-1" aria-labelledby="scholarshipModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bharat-modal">
+            <div class="modal-header">
+                <h5 class="modal-title" id="scholarshipModalLabel">Scholarship Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="scholarshipModalBody" class="modal-loading">Loading scholarship details...</div>
+            </div>
+        </div>
+    </div>
+</div>

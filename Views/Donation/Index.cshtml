@@ -1,0 +1,90 @@
+@model BharatShikshaTrustManagementSystem.Models.DonationPageViewModel
+@{
+    ViewBag.Title = "Donate";
+}
+
+<section class="page-hero compact" style="background-image: linear-gradient(90deg, rgba(0,0,128,.84), rgba(19,136,8,.28)), url('@Url.Content("~/Content/images/donation-helping-hands.png")');">
+    <div class="container">
+        <span class="section-kicker">Indian NGO Donation Portal</span>
+        <h1>Donate for a student's education</h1>
+    </div>
+</section>
+
+<section class="section-pad">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="form-panel">
+                    <div class="section-heading">
+                        <span>विद्या ही सबसे बड़ी शक्ति है</span>
+                        <h2>Education is the greatest power</h2>
+                    </div>
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(false, "", new { @class = "alert alert-danger" })
+                        <div class="row g-3">
+                            <div class="col-md-6">@Html.LabelFor(m => m.Donation.DonatorName, new { @class = "form-label" }) <span class="text-danger">*</span>@Html.TextBoxFor(m => m.Donation.DonatorName, new { @class = "form-control" })</div>
+                            <div class="col-md-6">@Html.LabelFor(m => m.Donation.Email, new { @class = "form-label" }) <span class="text-danger">*</span>@Html.TextBoxFor(m => m.Donation.Email, new { @class = "form-control", type = "email" })</div>
+                            <div class="col-md-6">@Html.LabelFor(m => m.Donation.PhoneNumber, new { @class = "form-label" }) <span class="text-danger">*</span>@Html.TextBoxFor(m => m.Donation.PhoneNumber, new { @class = "form-control", maxlength = "10" })</div>
+                            <div class="col-md-6">@Html.LabelFor(m => m.Donation.PanNumber, new { @class = "form-label" })@Html.TextBoxFor(m => m.Donation.PanNumber, new { @class = "form-control", maxlength = "10" })</div>
+                            <div class="col-12">@Html.LabelFor(m => m.Donation.Address, new { @class = "form-label" }) <span class="text-danger">*</span>@Html.TextAreaFor(m => m.Donation.Address, new { @class = "form-control", rows = "2" })</div>
+                            <div class="col-md-4">@Html.LabelFor(m => m.Donation.DonationAmount, new { @class = "form-label" }) <span class="text-danger">*</span>@Html.TextBoxFor(m => m.Donation.DonationAmount, new { @class = "form-control", type = "number" })</div>
+                            <div class="col-md-4">@Html.LabelFor(m => m.Donation.DonationPurpose, new { @class = "form-label" }) <span class="text-danger">*</span>@Html.DropDownListFor(m => m.Donation.DonationPurpose, new SelectList(new[] { "Graduation Scholarship", "Post Graduation Scholarship", "Study Abroad Support", "Books and Hostel Support", "General Education Fund" }), "Select", new { @class = "form-select" })</div>
+                            <div class="col-md-4">@Html.LabelFor(m => m.Donation.PaymentMethod, new { @class = "form-label" }) <span class="text-danger">*</span>@Html.DropDownListFor(m => m.Donation.PaymentMethod, new SelectList(new[] { "UPI", "Net Banking", "Credit Card", "Debit Card", "Cheque", "Cash" }), "Select", new { @class = "form-select" })</div>
+                        </div>
+                        <button class="btn btn-saffron btn-lg mt-4" type="submit"><i class="bi bi-heart-fill"></i> Record Donation</button>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="impact-panel h-100">
+                    <h3>Impact Created</h3>
+                    <div class="impact-number">₹@Model.Stats.TotalDonations.ToString("N0")</div>
+                    <p>Total donations recorded through the trust portal.</p>
+                    <div class="impact-grid">
+                        <div><strong>@Model.Stats.TotalStudentsSupported</strong><span>Students Helped</span></div>
+                        <div><strong>@Model.Stats.ActiveScholarships</strong><span>Active Schemes</span></div>
+                        <div><strong>@Model.Stats.StatesReached</strong><span>States Reached</span></div>
+                    </div>
+                    <img src="@Url.Content("~/Content/images/donation-helping-hands.png")" alt="Donation helping hands" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-pad subtle-pattern">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="bharat-card h-100">
+                    <h3>Recent Donors</h3>
+                    <div class="list-group list-group-flush">
+                        @foreach (var donor in Model.RecentDonors)
+                        {
+                            <div class="list-group-item donor-row">
+                                <span>@donor.DonatorName<br /><small>@donor.DonationPurpose</small></span>
+                                <strong>₹@donor.DonationAmount.ToString("N0")</strong>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="bharat-card h-100">
+                    <h3>Top Contributors</h3>
+                    <div class="list-group list-group-flush">
+                        @foreach (var donor in Model.TopContributors)
+                        {
+                            <div class="list-group-item donor-row">
+                                <span>@donor.DonatorName<br /><small>@donor.DonationDate.ToString("dd MMM yyyy")</small></span>
+                                <strong>₹@donor.DonationAmount.ToString("N0")</strong>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

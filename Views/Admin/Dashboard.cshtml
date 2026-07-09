@@ -1,0 +1,90 @@
+@using System.Linq
+@model BharatShikshaTrustManagementSystem.Models.AdminDashboardViewModel
+@{
+    ViewBag.Title = "Admin Dashboard";
+    var labels = Model.MonthlyDonations.Select(x => x.Label).ToArray();
+    var values = Model.MonthlyDonations.Select(x => x.Value).ToArray();
+}
+
+<section class="section-pad admin-area">
+    <div class="container-fluid px-lg-5">
+        <div class="admin-heading">
+            <div>
+                <span>Namaste, @Session["AdminName"]</span>
+                <h1>Trust Dashboard</h1>
+            </div>
+            <div class="d-flex gap-2">
+                <a class="btn btn-saffron" href="@Url.Action("DashboardReportPdf", "Admin")"><i class="bi bi-download"></i> Download Report</a>
+                <a class="btn btn-outline-navy" href="@Url.Action("Logout", "Admin")"><i class="bi bi-box-arrow-right"></i> Logout</a>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-6 col-xl-3"><div class="admin-stat"><i class="bi bi-currency-rupee"></i><span>Total Donations</span><strong>₹@Model.Stats.TotalDonations.ToString("N0")</strong></div></div>
+            <div class="col-md-6 col-xl-3"><div class="admin-stat"><i class="bi bi-hourglass-split"></i><span>Pending Applications</span><strong>@Model.Stats.PendingApplications</strong></div></div>
+            <div class="col-md-6 col-xl-3"><div class="admin-stat"><i class="bi bi-check2-circle"></i><span>Approved Students</span><strong>@Model.Stats.ApprovedStudents</strong></div></div>
+            <div class="col-md-6 col-xl-3"><div class="admin-stat"><i class="bi bi-x-circle"></i><span>Rejected Students</span><strong>@Model.Stats.RejectedStudents</strong></div></div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-xl-7">
+                <div class="admin-panel">
+                    <h3>Monthly Donation Chart</h3>
+                    <canvas id="donationChart" height="140"></canvas>
+                </div>
+            </div>
+            <div class="col-xl-5">
+                <div class="admin-panel h-100">
+                    <h3>Quick Actions</h3>
+                    <div class="quick-actions">
+                        <a href="@Url.Action("Scholarships", "Admin")"><i class="bi bi-award"></i> Scholarship Management</a>
+                        <a href="@Url.Action("Students", "Admin")"><i class="bi bi-people"></i> Student Management</a>
+                        <a href="@Url.Action("Donors", "Admin")"><i class="bi bi-heart"></i> Donator Management</a>
+                        <a href="@Url.Action("Index", "Home")"><i class="bi bi-house"></i> Public Website</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+            <div class="col-xl-7">
+                <div class="admin-panel">
+                    <h3>Recent Applications</h3>
+                    <div class="table-responsive">
+                        <table class="table bharat-table">
+                            <thead><tr><th>ID</th><th>Name</th><th>Scholarship</th><th>Status</th></tr></thead>
+                            <tbody>
+                                @foreach (var item in Model.RecentApplications)
+                                {
+                                    <tr><td>@item.ApplicationId</td><td>@item.FullName</td><td>@item.ScholarshipName</td><td><span class="badge status-@item.Status.ToLower()">@item.Status</span></td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-5">
+                <div class="admin-panel">
+                    <h3>Recent Donations</h3>
+                    @foreach (var donor in Model.RecentDonations)
+                    {
+                        <div class="donor-row border-bottom py-2">
+                            <span>@donor.DonatorName<br /><small>@donor.DonationPurpose</small></span>
+                            <strong>₹@donor.DonationAmount.ToString("N0")</strong>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        window.bstDonationChart = {
+            labels: @Html.Raw(System.Web.Helpers.Json.Encode(labels)),
+            values: @Html.Raw(System.Web.Helpers.Json.Encode(values))
+        };
+    </script>
+}

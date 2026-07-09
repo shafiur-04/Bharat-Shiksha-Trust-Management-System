@@ -1,0 +1,39 @@
+@model BharatShikshaTrustManagementSystem.Models.Scholarship
+@{
+    ViewBag.Title = Model.ScholarshipId == 0 ? "Add Scholarship" : "Edit Scholarship";
+}
+
+<section class="section-pad admin-area">
+    <div class="container">
+        <div class="admin-heading">
+            <div><span>Admin Panel</span><h1>@ViewBag.Title</h1></div>
+            <a class="btn btn-outline-navy" href="@Url.Action("Scholarships", "Admin")">Back</a>
+        </div>
+
+        <div class="form-panel">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.ScholarshipId)
+                @Html.ValidationSummary(false, "", new { @class = "alert alert-danger" })
+                <div class="row g-3">
+                    <div class="col-md-6">@Html.LabelFor(m => m.ScholarshipName, new { @class = "form-label" })@Html.TextBoxFor(m => m.ScholarshipName, new { @class = "form-control" })</div>
+                    <div class="col-md-3">@Html.LabelFor(m => m.ScholarshipType, new { @class = "form-label" })@Html.TextBoxFor(m => m.ScholarshipType, new { @class = "form-control" })</div>
+                    <div class="col-md-3">@Html.LabelFor(m => m.Category, new { @class = "form-label" })@Html.DropDownListFor(m => m.Category, new SelectList(new[] { "Graduation", "Post Graduation", "UPSC Aspirants Support", "Study Abroad", "Technical Education", "Minority Scholarships", "Merit-Based", "Financial Aid" }), "Select", new { @class = "form-select" })</div>
+                    <div class="col-md-4">@Html.LabelFor(m => m.ScholarshipAmount, new { @class = "form-label" })@Html.TextBoxFor(m => m.ScholarshipAmount, new { @class = "form-control", type = "number" })</div>
+                    <div class="col-md-4">@Html.LabelFor(m => m.LastDate, new { @class = "form-label" })@Html.TextBoxFor(m => m.LastDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })</div>
+                    <div class="col-md-4">@Html.LabelFor(m => m.StateEligibility, new { @class = "form-label" })@Html.TextBoxFor(m => m.StateEligibility, new { @class = "form-control", placeholder = "All India / Maharashtra" })</div>
+                    <div class="col-md-6">@Html.LabelFor(m => m.EligibilityCriteria, new { @class = "form-label" })@Html.TextAreaFor(m => m.EligibilityCriteria, new { @class = "form-control", rows = "4" })</div>
+                    <div class="col-md-6">@Html.LabelFor(m => m.RequiredDocuments, new { @class = "form-label" })@Html.TextAreaFor(m => m.RequiredDocuments, new { @class = "form-control", rows = "4" })</div>
+                    <div class="col-12">
+                        <div class="form-check form-switch">
+                            @Html.CheckBoxFor(m => m.IsActive, new { @class = "form-check-input", role = "switch" })
+                            @Html.LabelFor(m => m.IsActive, "Active Scholarship", new { @class = "form-check-label" })
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-saffron mt-4" type="submit"><i class="bi bi-save"></i> Save Scholarship</button>
+            }
+        </div>
+    </div>
+</section>

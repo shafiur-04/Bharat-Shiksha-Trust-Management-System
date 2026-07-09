@@ -1,0 +1,157 @@
+@model BharatShikshaTrustManagementSystem.Models.HomeIndexViewModel
+@{
+    ViewBag.Title = "Home";
+    var stats = Model.Stats ?? new BharatShikshaTrustManagementSystem.Models.DashboardStats();
+}
+
+<section class="hero-section" style="background-image: linear-gradient(90deg, rgba(0,0,72,.86), rgba(0,0,128,.45), rgba(19,136,8,.18)), url('@Url.Content("~/Content/images/hero-students.png")');">
+    <div class="container">
+        <div class="hero-content">
+            <span class="section-kicker">Indian Educational Trust Scholarship Portal</span>
+            <h1>Bharat Shiksha Trust Management System</h1>
+            <p class="lead">Empowering India Through Education</p>
+            <p>Financial assistance for graduation, post graduation, UPSC preparation, technical learning, and study abroad dreams.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+                <a class="btn btn-saffron btn-lg" href="@Url.Action("Apply", "Application")"><i class="bi bi-send-check"></i> Apply for Scholarship</a>
+                <a class="btn btn-outline-light btn-lg" href="@Url.Action("Index", "Donation")"><i class="bi bi-heart-fill"></i> Donate Now</a>
+            </div>
+        </div>
+    </div>
+    <div class="tricolor-strip"></div>
+</section>
+
+<section class="section-pad stats-section">
+    <div class="container">
+        <div class="section-heading text-center">
+            <span>Live Impact</span>
+            <h2>Education Support Across Bharat</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card">
+                    <i class="bi bi-currency-rupee"></i>
+                    <h3>₹<span class="counter" data-target="@stats.TotalDonations">0</span></h3>
+                    <p>Total Donations Received</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card">
+                    <i class="bi bi-mortarboard"></i>
+                    <h3><span class="counter" data-target="@stats.TotalStudentsSupported">0</span>+</h3>
+                    <p>Total Students Supported</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card">
+                    <i class="bi bi-award"></i>
+                    <h3><span class="counter" data-target="@stats.ActiveScholarships">0</span></h3>
+                    <p>Active Scholarships</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card">
+                    <i class="bi bi-map"></i>
+                    <h3><span class="counter" data-target="@stats.StatesReached">0</span></h3>
+                    <p>States Reached Across India</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-pad subtle-pattern">
+    <div class="container">
+        <div class="section-heading">
+            <span>Scholarship Categories</span>
+            <h2>Choose the support that matches your journey</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-xl-4">
+                <div class="bharat-card h-100">
+                    <i class="bi bi-building category-icon saffron"></i>
+                    <h4>Undergraduate Scholarships</h4>
+                    <p>Support for graduation students from economically weaker families.</p>
+                    <a href="@Url.Action("Index", "Scholarship", new { category = "Graduation" })">Apply <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+                <div class="bharat-card h-100">
+                    <i class="bi bi-journal-richtext category-icon green"></i>
+                    <h4>Postgraduate Scholarships</h4>
+                    <p>Advanced learning assistance for master's and professional courses.</p>
+                    <a href="@Url.Action("Index", "Scholarship", new { category = "Post Graduation" })">Apply <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+                <div class="bharat-card h-100">
+                    <i class="bi bi-globe-asia-australia category-icon navy"></i>
+                    <h4>Study Abroad Assistance</h4>
+                    <p>Guidance and financial aid for deserving students with global dreams.</p>
+                    <a href="@Url.Action("Index", "Scholarship", new { category = "Study Abroad" })">Apply <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+                <div class="bharat-card h-100">
+                    <i class="bi bi-stars category-icon gold"></i>
+                    <h4>Merit-Based Scholarships</h4>
+                    <p>Rewarding academic excellence with transparent trust-led support.</p>
+                    <a href="@Url.Action("Index", "Scholarship", new { category = "Merit-Based" })">Apply <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+                <div class="bharat-card h-100">
+                    <i class="bi bi-people category-icon saffron"></i>
+                    <h4>Financial Aid Programs</h4>
+                    <p>Need-based support for books, fees, hostel, and exam preparation.</p>
+                    <a href="@Url.Action("Index", "Scholarship", new { category = "Financial Aid" })">Apply <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-pad">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <img class="rounded-media" src="@Url.Content("~/Content/images/scholarship-graduation.png")" alt="Indian scholarship students" />
+            </div>
+            <div class="col-lg-6">
+                <div class="section-heading">
+                    <span>Why Choose Us</span>
+                    <h2>A warm trust model with transparent scholarship governance</h2>
+                </div>
+                <div class="why-list">
+                    <div><i class="bi bi-check-circle-fill"></i><span>Transparent scholarship process with clear eligibility and status tracking.</span></div>
+                    <div><i class="bi bi-check-circle-fill"></i><span>Focused support for economically weaker rural and urban Indian students.</span></div>
+                    <div><i class="bi bi-check-circle-fill"></i><span>Pan-India reach with state-wise eligibility and donor impact reporting.</span></div>
+                    <div><i class="bi bi-check-circle-fill"></i><span>Trusted educational trust structure with admin review and remarks.</span></div>
+                </div>
+                <blockquote class="bharat-quote">"Education is the lamp that lights both a family and a nation."</blockquote>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-pad subtle-pattern">
+    <div class="container">
+        <div class="section-heading text-center">
+            <span>Student Stories</span>
+            <h2>Success stories from Indian students</h2>
+        </div>
+        <div class="row g-4">
+            @foreach (var item in Model.Testimonials)
+            {
+                <div class="col-md-4">
+                    <div class="testimonial-card h-100">
+                        <img src="@Url.Content(item.PhotoPath)" alt="@item.StudentName" />
+                        <h5>@item.StudentName</h5>
+                        <p class="meta">@item.State · @item.Course</p>
+                        <p>@item.Quote</p>
+                        <span>@item.ScholarshipReceived</span>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,55 @@
+@using System
+@{
+    ViewBag.Title = "Application Status";
+    var application = ViewBag.Application as BharatShikshaTrustManagementSystem.Models.StudentListItem;
+}
+
+<section class="section-pad">
+    <div class="container">
+        <div class="section-heading text-center">
+            <span>Status Tracker</span>
+            <h1>Track Scholarship Application</h1>
+        </div>
+        <div class="form-panel mb-4">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-5">
+                        <label class="form-label">Application ID</label>
+                        <input class="form-control" name="applicationId" value="@ViewBag.ApplicationId" placeholder="BST-20260507123000-ABCD" />
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label">Registered Mobile Number</label>
+                        <input class="form-control" name="mobileNumber" value="@ViewBag.MobileNumber" maxlength="10" />
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button class="btn btn-navy" type="submit">Track</button>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (application != null)
+        {
+            <div class="status-card">
+                <div>
+                    <span class="badge status-@application.Status.ToLower()">@application.Status</span>
+                    <h3>@application.FullName</h3>
+                    <p>@application.ApplicationId · @application.ScholarshipName</p>
+                    <p>@application.CourseName, @application.State</p>
+                    <p><strong>Admin Remarks:</strong> @(string.IsNullOrWhiteSpace(application.Remarks) ? "Application is under review." : application.Remarks)</p>
+                </div>
+                <i class="bi bi-clipboard-check"></i>
+            </div>
+        }
+        else if (string.Equals(Request.HttpMethod, "POST", StringComparison.OrdinalIgnoreCase))
+        {
+            <div class="empty-state">
+                <i class="bi bi-search"></i>
+                <h3>No application found</h3>
+                <p>Please check the application ID and mobile number.</p>
+            </div>
+        }
+    </div>
+</section>

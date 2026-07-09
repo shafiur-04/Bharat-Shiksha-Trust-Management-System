@@ -1,0 +1,84 @@
+@model IEnumerable<BharatShikshaTrustManagementSystem.Models.TeamMember>
+@{
+    ViewBag.Title = "About Us";
+}
+
+<section class="page-hero compact" style="background-image: linear-gradient(90deg, rgba(0,0,128,.84), rgba(19,136,8,.35)), url('@Url.Content("~/Content/images/scholarship-graduation.png")');">
+    <div class="container">
+        <span class="section-kicker">About Bharat Shiksha Trust</span>
+        <h1>Building education pathways from Bharat to the world</h1>
+    </div>
+</section>
+
+<section class="section-pad">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="bharat-card h-100">
+                    <i class="bi bi-bullseye category-icon saffron"></i>
+                    <h3>Mission</h3>
+                    <p>To identify deserving Indian students and provide financial assistance for graduation, post graduation, competitive preparation, and overseas education.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="bharat-card h-100">
+                    <i class="bi bi-eye category-icon navy"></i>
+                    <h3>Vision</h3>
+                    <p>To make quality education reachable for students from villages, towns, and cities across India, regardless of economic background.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="bharat-card h-100">
+                    <i class="bi bi-globe-central-south-asia category-icon green"></i>
+                    <h3>Goals</h3>
+                    <p>To create a transparent scholarship ecosystem where donors, students, and trust administrators can track meaningful education impact.</p>
+                </div>
+            </div>
+        </div>
+        <div class="bharat-quote mt-5">"When one student rises, an entire household moves toward dignity."</div>
+    </div>
+</section>
+
+<section class="section-pad subtle-pattern">
+    <div class="container">
+        <div class="section-heading text-center">
+            <span>Total Members: 5</span>
+            <h2>Project Team Members</h2>
+        </div>
+        <div class="row g-4 mb-4">
+            @foreach (var member in Model)
+            {
+                <div class="col-md-6 col-lg">
+                    <div class="profile-card">
+                        <div class="profile-avatar">@member.Name.Substring(0, 1)</div>
+                        <h5>@member.Name</h5>
+                        <p>@member.RoleTitle</p>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="table-responsive bharat-table-wrap">
+            <table class="table align-middle bharat-table">
+                <thead>
+                    <tr>
+                        <th>Sr No</th>
+                        <th>Name</th>
+                        <th>Roll Number</th>
+                        <th>Batch</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var member in Model)
+                    {
+                        <tr>
+                            <td>@member.SrNo</td>
+                            <td>@member.Name</td>
+                            <td>@member.RollNumber</td>
+                            <td>@member.Batch</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

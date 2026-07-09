@@ -1,0 +1,48 @@
+@model IEnumerable<BharatShikshaTrustManagementSystem.Models.DonorSummary>
+@{
+    ViewBag.Title = "Donator Management";
+}
+
+<section class="section-pad admin-area">
+    <div class="container-fluid px-lg-5">
+        <div class="admin-heading">
+            <div><span>Admin Panel</span><h1>Donator Management</h1></div>
+            <div class="d-flex gap-2">
+                <a class="btn btn-outline-navy" href="@Url.Action("Dashboard", "Admin")">Dashboard</a>
+                <a class="btn btn-saffron" href="@Url.Action("DonationReportPdf", "Admin", new { search = ViewBag.Search })"><i class="bi bi-download"></i> Download Report</a>
+            </div>
+        </div>
+
+        <div class="filter-panel mb-4">
+            @using (Html.BeginForm("Donors", "Admin", FormMethod.Get))
+            {
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-10"><label class="form-label">Search Donor Records</label><input class="form-control" name="search" value="@ViewBag.Search" placeholder="Name, email, phone or purpose" /></div>
+                    <div class="col-md-2 d-grid"><button class="btn btn-navy" type="submit">Search</button></div>
+                </div>
+            }
+        </div>
+
+        <div class="admin-panel">
+            <div class="table-responsive" data-paginate="10">
+                <table class="table bharat-table align-middle">
+                    <thead><tr><th>Donor</th><th>Contact</th><th>Purpose</th><th>Method</th><th>Amount</th><th>Date</th></tr></thead>
+                    <tbody>
+                        @foreach (var donor in Model)
+                        {
+                            <tr class="paginate-item">
+                                <td>@donor.DonatorName</td>
+                                <td>@donor.Email<br /><small>@donor.PhoneNumber</small></td>
+                                <td>@donor.DonationPurpose</td>
+                                <td>@donor.PaymentMethod</td>
+                                <td>₹@donor.DonationAmount.ToString("N0")</td>
+                                <td>@donor.DonationDate.ToString("dd MMM yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination-shell mt-3"></div>
+        </div>
+    </div>
+</section>

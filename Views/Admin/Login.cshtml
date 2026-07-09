@@ -1,0 +1,31 @@
+@model BharatShikshaTrustManagementSystem.Models.AdminLoginViewModel
+@{
+    ViewBag.Title = "Admin Login";
+}
+
+<section class="admin-login-section">
+    <div class="container">
+        <div class="login-panel">
+            <div class="text-center mb-4">
+                <span class="brand-emblem mx-auto">भा</span>
+                <h1>Admin Login</h1>
+                <p>Bharat Shiksha Trust secure dashboard</p>
+            </div>
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Username, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Username, new { @class = "form-control", autocomplete = "username" })
+                </div>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Password, new { @class = "form-label" })
+                    @Html.PasswordFor(m => m.Password, new { @class = "form-control", autocomplete = "current-password" })
+                </div>
+                <button class="btn btn-navy w-100" type="submit"><i class="bi bi-shield-lock"></i> Sign In</button>
+                <p class="small text-muted mt-3 mb-0">Default demo login: admin / admin123</p>
+            }
+        </div>
+    </div>
+</section>
